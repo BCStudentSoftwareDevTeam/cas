@@ -33,7 +33,14 @@ def time_conflicts(tid):
         except ValueError as e:
             checkError = str(e)
 
+
+    # Coming from a Schedule link on the Courses page: only show that slot's group
+    selectedSlot = request.args.get("slot")
+    if selectedSlot:
+        groups = [g for g in groups if g["slot"].sid == selectedSlot]
+
     return render_template("timeConflicts.html",
+                           selectedSlot=selectedSlot,
                            groups=groups,
                            proposed=proposed,
                            checkResults=checkResults,
