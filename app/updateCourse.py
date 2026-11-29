@@ -55,7 +55,7 @@ class DataUpdate:
             capacity=course.capacity,
 
             notes=course.notes,
-            lastEditBy=self.username,
+            lastEditedBy=self.username,
             changeType=changeType,
             rid=values['rid'],
             crossListed=int(course.crossListed),

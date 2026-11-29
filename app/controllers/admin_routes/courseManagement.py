@@ -242,7 +242,7 @@ def format_course_data(course):
     notes = "Notes"
     if course.notes is not None:
         notes = course.notes
-    edit = course.lastEditBy
+    edit = course.lastEditedBy
     edit_button =  "%s,%s,%s"% (term, prefix,stId)
 
     delete_button = "%s,%s,%s" % (stId, term, prefix)

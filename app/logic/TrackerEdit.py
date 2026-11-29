@@ -175,7 +175,7 @@ class TrackerEdit():
           capacity    = self.formData['capacity'],
           notes       = self.formData['notes'],
           # USERNAME IS PASSED INTO THE METHOD
-          lastEditBy  = username,
+          lastEditedBy  = username,
           changeType  = self.find_change_type(),
           rid         = self.formData['room'],
           crossListed = int(self.formData['crossListed']),

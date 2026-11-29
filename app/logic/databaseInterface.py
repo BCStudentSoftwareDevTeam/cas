@@ -214,7 +214,7 @@ def editCourse(data, prefix, professors, crosslistedCourses, courseResources):
         course.rid  = room
         course.schedule = schedule
         course.notes = notes
-        course.lastEditBy = au.username
+        course.lastEditedBy = au.username
         course.faculty_credit = faculty_credit
         course.offCampusFlag = bool(data.get('offCampusFlag', False))
         course.courseResources = courseResources
@@ -320,7 +320,7 @@ def editSTCourse(data, prefix, professors, status, cfg):
         specialTopicCourse.schedule = schedule
         specialTopicCourse.notes = notes
         specialTopicCourse.section = section
-        specialTopicCourse.lastEditBy = au.username
+        specialTopicCourse.lastEditedBy = au.username
         specialTopicCourse.credits = data['credits']
         specialTopicCourse.description = data['description']
         specialTopicCourse.prereqs = data['prereqs']
