@@ -193,7 +193,7 @@ class Course(baseModel):
   capacity          = IntegerField(null = True)
   specialTopicName  = CharField(null = True)
   notes             = TextField(null = True)
-  lastEditedBy        = CharField(null = True)
+  lastEditedBy      = CharField(null = True)
   crossListed       = BooleanField()
   rid               = ForeignKeyField(Rooms, null = True, related_name='courses_rid')
   section           = TextField(null = True)
