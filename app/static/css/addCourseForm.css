@@ -3,8 +3,8 @@
 }
 
 .right{
-  padding-left: 50px;
-  padding-right: 0px;
+  padding-left: 15px;
+  padding-right: 15px;
 }
 
 #createCourseFormJumbo {
@@ -21,3 +21,9 @@
   display: block;
 }
 
+#createCourseForm .row > .form-group {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 15px;
+    padding-right: 15px;
+}
