@@ -42,11 +42,15 @@
                     <div>
                        <input type="hidden" name="crossListed" id="crossListed" value="0" required>
                     </div>
-                    {% include "snips/courseElements/addCrossListCourse.html"%}
-                    {% include "snips/courseElements/addInstructors.html"%}
-                    {% include "snips/courseElements/addSchedule.html" %}
-                    {% include "snips/courseElements/addSection.html" %}
-                  </div>
+                  </div> 
+                    <div class="row">
+                        {% include "snips/courseElements/addCrossListCourse.html"%}
+                        {% include "snips/courseElements/addInstructors.html"%}
+                    </div>
+                    <div class="row">
+                        {% include "snips/courseElements/addSchedule.html" %}
+                        {% include "snips/courseElements/addSection.html" %}
+                    </div>
 
                   <div class="row" id="middleRow">
                     <div class="form-group col-md-4">
@@ -70,7 +74,7 @@
                             <option value="1.5">1.5</option>#}
                         </select>
                     </div>
-                    <div class="form-group col-md-4" style="margin-left: 10px" id="courseMaterialsCheckboxes">
+                    <div class="form-group col-md-4" id="courseMaterialsCheckboxes">
                         <label for="libraryResources"> Library Resources Used:</label><br></label>
                         <div class="checkbox" id="libraryResources">
                         <label>
@@ -153,7 +157,7 @@
 
               </form>
               <div class="btn-toolbar pull-right">
-                <button form="createCourseForm" type="submit" name="formBtn" value="submit" class="btn btn-success " id="submitAdd" style="margin-top:-5px; margin-right:-15px; border-color:black;">Submit</button>
+                <button form="createCourseForm" type="submit" name="formBtn" value="submit" class="btn btn-success " id="submitAdd" style="margin-top:10px; border-color:black;">Submit</button>
               </div>
             </div>
           </div>
