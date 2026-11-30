@@ -1,7 +1,7 @@
 from app.models.models import Course, BannerSchedule, CrossListed
 
 
-def slots_overlap(days_a, start_a, end_a, days_b, start_b, end_b):
+def is_overlap(days_a, start_a, end_a, days_b, start_b, end_b):
     """
     True if a person couldn't attend both time slots: they share a day
     and their times overlap. Touching times (10:30 end / 10:30 start) don't count.
@@ -42,8 +42,8 @@ def get_time_conflict_groups(term_id):
     for sid, slot in slots.items():
         members = []
         for other_sid, other in slots.items():
-            if slots_overlap(slot_days[sid], slot.startTime, slot.endTime,
-                             slot_days[other_sid], other.startTime, other.endTime):
+            if is_overlap(slot_days[sid], slot.startTime, slot.endTime,
+                          slot_days[other_sid], other.startTime, other.endTime):
                 members.extend(courses_by_slot[other_sid])
         if len(members) >= 2:
             groups.append({"slot": slot, "courses": members})
