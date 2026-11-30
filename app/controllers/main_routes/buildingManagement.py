@@ -7,7 +7,7 @@ from app.logic.redirectBack import redirect_url
 import json
 from app.logic import courseLogic
 from app.logic import functions
-from app.models.models import Building, Rooms, BuildingManager
+from app.models.models import Building, Rooms, BuildingManager, Term, Course, ScheduleDays
 from app.loadConfig import load_config
 from datetime import datetime
 
@@ -33,13 +33,15 @@ def buildingManagement():                                   #Gathering of approp
             rooms = Rooms.select().where(Rooms.building == b.bID)
             for room in rooms:
                 le_rooms.append(room)
+        allTerms = Term.select()
         user = User.select()
         return render_template("buildingManagement.html",
                                 building = building,
                                 rooms = le_rooms,
                                 user = user,
                                 cfg = cfg,
-                                isAdmin = au.user.isAdmin
+                                isAdmin = au.user.isAdmin,
+                                allTerms = allTerms
                                 )
 
 @main_bp.route('/getRoomData/<rID>', methods=["GET"])
@@ -58,6 +60,59 @@ def getRoomData(rID):
     room_details["audioAcc"] = room.audioAcc
     room_details["physicalAcc"] = room.physicalAcc
     return json.dumps(room_details)
+
+@main_bp.route("/getRoomSchedule/<int:room_id>/<int:term_code>", methods=["GET"])
+def getRoomSchedule(room_id, term_code):
+    au = AuthorizedUser()
+
+    if au.user.isAdmin:
+        allowed = Rooms.select().where(Rooms.rID == room_id).exists()
+    else:
+        allowed = (Rooms.select()
+                   .join(Building)
+                   .join(BuildingManager)
+                   .where(
+                       (Rooms.rID == room_id) &
+                       (BuildingManager.username == au.username)
+                   ).exists())
+
+    if not allowed:
+        abort(403)
+
+    courses = Course.select().where(
+        (Course.rid == room_id) &
+        (Course.term == term_code)
+    ).order_by(Course.cId)
+
+    schedule = []
+
+    for course in courses:
+        days = []
+        start_time = None
+        end_time = None
+
+        if course.schedule is not None:
+            meeting_days = ScheduleDays.select().where(
+                ScheduleDays.schedule == course.schedule
+            )
+
+            days = [entry.day for entry in meeting_days if entry.day]
+
+            if course.schedule.startTime is not None:
+                start_time = course.schedule.startTime.strftime("%I:%M %p")
+
+            if course.schedule.endTime is not None:
+                end_time = course.schedule.endTime.strftime("%I:%M %p")
+
+        schedule.append({
+            "course": str(course),
+            "section": course.section,
+            "days": ", ".join(days) if days else "N/A",
+            "startTime": start_time or "N/A",
+            "endTime": end_time or "N/A"
+        })
+
+    return json.dumps(schedule)
 
 @main_bp.route("/imageUpload/<rid>", methods=["POST"])
 def imageUpload(rid):

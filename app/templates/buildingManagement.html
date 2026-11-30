@@ -106,6 +106,16 @@
                                         </button>
                                     </div>
 
+                                    <div class="row form-group" id="viewScheduleDiv">
+                                        <button type="button"
+                                                id="viewSchedule"
+                                                data-toggle="modal"
+                                                data-target="#scheduleModal"
+                                                class="btn btn-primary">
+                                            View Schedule
+                                        </button>
+                                    </div>
+
                                     {# Three Accessibility dropdowns #}
                                     <label for="accessibility"><strong>Accessibility:</strong></label>
                                     <div id="accessibility" class="col-sm-12 accessibilities row form-group" aria-labelledby="Accessibility">
@@ -219,7 +229,7 @@
                             <!--pop-up for the onclick of submit changes button-->
                             <div class="modal fade" id="makeChanges" tabindex="-1" role="dialog" aria-labelledby="Are you sure?" aria-hidden="true">
                               <div class="modal-dialog" role="document">
-                                <div class="modal-content">
+                                <div class="modal-content"></div>
                                   <div class="modal-header">
                                     <h5 class="modal-title">Are you sure?</h5>
                                   </div>
@@ -242,5 +252,60 @@
 </div>
 </div>
 </div>
+
+<div class="modal fade" id="scheduleModal" tabindex="-1"
+     role="dialog" aria-labelledby="scheduleModalTitle"
+     style="z-index: 9999;">
+
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="close"
+                        data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" id="scheduleModalTitle">
+                    Room Schedule
+                </h4>
+            </div>
+
+            <div class="modal-body">
+
+                <label for="scheduleTerm">Select Term:</label>
+
+                <select id="scheduleTerm" class="form-control">
+                    <option value="">Select a term</option>
+
+                    {% for term in allTerms %}
+                        <option value="{{ term.termCode }}">
+                            {{ term.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <hr>
+
+                <div id="scheduleResults" aria-live="polite"></div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-default"
+                        data-dismiss="modal">
+                    Close
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="showSchedule"
+                        onclick="showRoomSchedule()">
+                    Show Schedule
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 
 {% endblock %}
