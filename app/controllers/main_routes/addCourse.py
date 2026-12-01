@@ -412,4 +412,3 @@ def generate_sections(existing_section):
             if letter not in existing_section:
                 sections.append(letter)
     return sections
-
