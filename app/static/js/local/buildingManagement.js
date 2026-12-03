@@ -463,8 +463,12 @@ function showRoomSchedule() {
                 row.append($("<td>").text(course.course || "N/A"));
                 row.append($("<td>").text(course.section || "N/A"));
                 row.append($("<td>").text(course.days || "N/A"));
-                row.append($("<td>").text(course.startTime || "N/A"));
-                row.append($("<td>").text(course.endTime || "N/A"));
+                if (course.unknownTime) {
+                    row.append($("<td>").attr("colspan", 2).text("See Notes"));
+                } else {
+                    row.append($("<td>").text(course.startTime || "N/A"));
+                    row.append($("<td>").text(course.endTime || "N/A"));
+                }
 
                 body.append(row);
             });

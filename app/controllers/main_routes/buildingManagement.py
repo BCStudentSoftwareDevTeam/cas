@@ -33,7 +33,7 @@ def buildingManagement():                                   #Gathering of approp
             rooms = Rooms.select().where(Rooms.building == b.bID)
             for room in rooms:
                 le_rooms.append(room)
-        allTerms = Term.select()
+        allTerms = Term.select().order_by(-Term.termCode)
         user = User.select()
         return render_template("buildingManagement.html",
                                 building = building,
@@ -90,13 +90,16 @@ def getRoomSchedule(room_id, term_code):
         days = []
         start_time = None
         end_time = None
+        unknown_time = False
+        if course.schedule is not None:
+            unknown_time = course.schedule.sid in cfg['specialSchedule']['unknownTime']
 
         if course.schedule is not None:
             meeting_days = ScheduleDays.select().where(
                 ScheduleDays.schedule == course.schedule
             )
 
-            days = [entry.day for entry in meeting_days if entry.day]
+            days = list(dict.fromkeys(entry.day for entry in meeting_days if entry.day))
 
             if course.schedule.startTime is not None:
                 start_time = course.schedule.startTime.strftime("%I:%M %p")
@@ -109,7 +112,8 @@ def getRoomSchedule(room_id, term_code):
             "section": course.section,
             "days": ", ".join(days) if days else "N/A",
             "startTime": start_time or "N/A",
-            "endTime": end_time or "N/A"
+            "endTime": end_time or "N/A",
+            "unknownTime": unknown_time
         })
 
     return json.dumps(schedule)
