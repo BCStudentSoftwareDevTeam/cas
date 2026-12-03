@@ -77,7 +77,7 @@ def addCourses(tid, prefix, can_edit):      # can_edit comes from @can_modify
             section=data['section'],
             faculty_credit=data["faculty_credit"],
             offCampusFlag=bool(data.get('offCampusFlag', False)),
-            lastEditBy=nullCheck.username,
+            lastEditedBy=nullCheck.username,
 	)
         if data['formBtn'] == "submit":
             specialTopicCourse.status = 1
@@ -124,7 +124,7 @@ def addCourses(tid, prefix, can_edit):      # can_edit comes from @can_modify
                         prereq=convertPrereqs(prereqs),
                         courseResources = str(courseResources),
                         offCampusFlag = bool(data.get('offCampusFlag', False)),
-                        lastEditBy=nullCheck.username,
+                        lastEditedBy=nullCheck.username,
                         )
 
         course.save()
@@ -184,7 +184,7 @@ def create_crosslisted_courses(values, course, tid, prereqs, instructors, facult
                                faculty_credit= values["faculty_credit"],
                                courseResources = courseResources,
                                offCampusFlag = bool(values.get('offCampusFlag', False)),
-                               lastEditBy=AuthorizedUser().username,
+                               lastEditedBy=AuthorizedUser().username,
                                )
             cc_course.save()
             databaseInterface.addCourseInstructors(instructors, cc_course.cId)
@@ -219,7 +219,7 @@ def add_one(tid, can_edit):
                     rid=None,
                     prereq=course.prereq,
                     faculty_credit=course.faculty_credit,
-                    lastEditBy=AuthorizedUser().username,
+                    lastEditedBy=AuthorizedUser().username,
                     )
     course.save()
 
@@ -273,7 +273,7 @@ def add_many(tid, can_edit):
                            section=course.section,
                            prereq=course.prereq,
                            faculty_credit=course.faculty_credit,
-                           lastEditBy=AuthorizedUser().username,
+                           lastEditedBy=AuthorizedUser().username,
                            )
         newCourse.save()
 
