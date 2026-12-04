@@ -403,3 +403,84 @@ $(document).ready(function () {
       }
   });
 })
+
+function showRoomSchedule() {
+    var roomID = getRoomId();
+    var termCode = $("#scheduleTerm").val();
+    var results = $("#scheduleResults");
+
+    results.empty();
+
+    if (!roomID) {
+        results.text("Please select a room.");
+        return;
+    }
+
+    if (!termCode) {
+        results.text("Please select a term.");
+        return;
+    }
+
+    var url = "/getRoomSchedule/" + roomID + "/" + termCode;
+
+    results.text("Loading schedule...");
+
+    $.ajax({
+        url: url,
+        type: "GET",
+        dataType: "json",
+
+        success: function(response) {
+            results.empty();
+
+            if (response.length === 0) {
+                results.text(
+                    "No courses scheduled for this room and term."
+                );
+                return;
+            }
+
+            var table = $("<table>").addClass(
+                "table table-striped table-bordered"
+            );
+
+            var header = $("<thead>");
+            var headerRow = $("<tr>");
+
+            ["Course", "Section", "Days", "Start Time", "End Time"]
+                .forEach(function(title) {
+                    headerRow.append($("<th>").text(title));
+                });
+
+            header.append(headerRow);
+            table.append(header);
+
+            var body = $("<tbody>");
+
+            response.forEach(function(course) {
+                var row = $("<tr>");
+
+                row.append($("<td>").text(course.course || "N/A"));
+                row.append($("<td>").text(course.section || "N/A"));
+                row.append($("<td>").text(course.days || "N/A"));
+                if (course.unknownTime) {
+                    row.append($("<td>").attr("colspan", 2).text("See Notes"));
+                } else {
+                    row.append($("<td>").text(course.startTime || "N/A"));
+                    row.append($("<td>").text(course.endTime || "N/A"));
+                }
+
+                body.append(row);
+            });
+
+            table.append(body);
+            results.append(table);
+        },
+
+        error: function() {
+            results.text(
+                "Unable to load the room schedule. Please try again."
+            );
+        }
+    });
+}
