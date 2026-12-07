@@ -9,6 +9,89 @@
 {% block body %}
 <div id="page-wrapper">
     <h2>Time Conflicts: {{ currentTerm.name }}</h2>
+
+    <div class="panel panel-default">
+        <div class="panel-heading"><strong>Check for schedule conflicts</strong></div>
+        <div class="panel-body">
+            <p>Enter a proposed meeting time to see which classes overlap with it.</p>
+            <form class="form-inline" method="GET" action="/timeConflicts/{{ currentTerm.termCode }}">
+                <div class="form-group">
+                    {% for day in "MTWRF" %}
+                    <label class="checkbox-inline">
+                        <input type="checkbox" name="days" value="{{ day }}"
+                               {% if day in proposed.days %}checked{% endif %}> {{ day }}
+                    </label>
+                    {% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="proposedStart">From</label>
+                    <input type="time" class="form-control" id="proposedStart" name="start"
+                           value="{{ proposed.start }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="proposedEnd">to</label>
+                    <input type="time" class="form-control" id="proposedEnd" name="end"
+                           value="{{ proposed.end }}" required>
+                </div>
+                <button type="submit" class="btn btn-primary" name="check" value="1">Check conflicts</button>
+                {% if checkResults is not none or checkError %}
+                <a class="btn btn-default" href="/timeConflicts/{{ currentTerm.termCode }}">Clear</a>
+                {% endif %}
+            </form>
+
+            {% if checkError %}
+            <div class="alert alert-danger" style="margin-top: 15px;">{{ checkError }}</div>
+            {% elif checkResults is not none %}
+                {% if checkResults %}
+                <h4 style="margin-top: 20px;">{% if checkResults | length == 1 %}1 class overlaps{% else %}{{ checkResults | length }} classes overlap{% endif %} with your proposed schedule</h4>
+                <table id="proposedConflictsTable" class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Section</th>
+                            <th>Taught By</th>
+                            <th>Program</th>
+                            <th>Schedule</th>
+                            <th>Location</th>
+                            <th>Conflict</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for result in checkResults %}
+                        {% set course = result.course %}
+                        <tr>
+                            <td>{{ course.bannerRef.subject }} {{ course.bannerRef.number }} {{ course.bannerRef.ctitle }}</td>
+                            <td>{{ course.section or "" }}</td>
+                            <td>
+                                {% for instructor in course.instructors %}
+                                    {{ instructor.username.firstName[0] }}. {{ instructor.username.lastName }}<br>
+                                {% endfor %}
+                            </td>
+                            <td>{{ course.bannerRef.subject.pid.name }}</td>
+                            <td>{{ schedule_text(course.schedule) }}</td>
+                            <td>
+                                {% if course.rid is not none %}
+                                    {{ course.rid.building.name }} {{ course.rid.number }}
+                                {% else %}
+                                    On-campus
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ result.days | join('') }}
+                                {{ result.start.strftime('%I:%M%p') }}-{{ result.end.strftime('%I:%M%p') }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="alert alert-success" style="margin-top: 15px;">No classes overlap with your proposed schedule.</div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <h3>All conflicts</h3>
     <p>Classes that meet on the same day at overlapping times, grouped by time slot.</p>
 
     {% if groups %}

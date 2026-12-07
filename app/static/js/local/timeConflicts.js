@@ -4,4 +4,10 @@ $(document).ready(function () {
         paging: false,
         order: []
     });
+
+    // Results of the "Check for schedule conflicts" form, earliest overlap first
+    $('#proposedConflictsTable').DataTable({
+        paging: false,
+        order: []
+    });
 });
