@@ -91,20 +91,18 @@ def getRoomSchedule(room_id, term_code):
         start_time = None
         end_time = None
         unknown_time = False
-        if course.schedule is not None:
+        if course.schedule:
             unknown_time = course.schedule.sid in cfg['specialSchedule']['unknownTime']
-
-        if course.schedule is not None:
             meeting_days = ScheduleDays.select().where(
                 ScheduleDays.schedule == course.schedule
             )
 
             days = list(dict.fromkeys(entry.day for entry in meeting_days if entry.day))
 
-            if course.schedule.startTime is not None:
+            if course.schedule.startTime:
                 start_time = course.schedule.startTime.strftime("%I:%M %p")
 
-            if course.schedule.endTime is not None:
+            if course.schedule.endTime:
                 end_time = course.schedule.endTime.strftime("%I:%M %p")
 
         schedule.append({
