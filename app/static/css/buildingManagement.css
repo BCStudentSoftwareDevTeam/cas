@@ -73,3 +73,7 @@
 #imageUploaderDiv {
   clear:both;
 }
+
+#scheduleModal {
+  z-index: 9999;
+}
