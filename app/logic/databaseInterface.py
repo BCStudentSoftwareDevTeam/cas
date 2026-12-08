@@ -231,20 +231,10 @@ def editCrosslistedCourse(parent, newCourses, newInstructors):
         '''
         newCourses = [int(c) for c in newCourses]
 
-        #a course cannot be crosslisted with a course in its own program:
-        #reject such selections up front so they are neither added as new
-        #children nor kept as existing ones
-        allowedCourses = []
+        # Same-program cross-listing stays allowed: the seed data has
+        # real cases (ENG 240 with ENG 340, ENG 225 with ENG 325,
+        # Fall 2020), so only the duplicate check below applies.
         skipped = 0
-        for reFID in newCourses:
-            bannerCourse = BannerCourses.get(BannerCourses.reFID == reFID)
-            if bannerCourse.subject_id == parent.bannerRef.subject_id:
-                flash("%s cannot be cross-listed with a course in the same program" %
-                      (bannerCourse), "error")
-                skipped += 1
-            else:
-                allowedCourses.append(reFID)
-        newCourses = allowedCourses
         #find courses where parent is equal to course.cId
         oldChildCourses = Course.select().where(Course.parentCourse == parent.cId)
 
