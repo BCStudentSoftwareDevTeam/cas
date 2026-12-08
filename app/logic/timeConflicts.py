@@ -2,8 +2,6 @@ from datetime import datetime
 
 from app.models.models import Course, BannerSchedule, CrossListed
 
-WEEKDAYS = "MTWRF"
-
 
 def is_overlap(days_a, start_a, end_a, days_b, start_b, end_b):
     """
@@ -22,7 +20,7 @@ def get_overlap(days_a, start_a, end_a, days_b, start_b, end_b):
     """
     if not is_overlap(days_a, start_a, end_a, days_b, start_b, end_b):
         return None
-    shared_days = [d for d in WEEKDAYS if d in days_a and d in days_b]
+    shared_days = [d for d in "MTWRF" if d in days_a and d in days_b]
     return shared_days, max(start_a, start_b), min(end_a, end_b)
 
 
@@ -31,7 +29,7 @@ def parse_proposed_time(days, start, end):
     Checks the "Check for schedule conflicts" form. Returns (days, start, end)
     with real time objects, or raises ValueError with a message for the user.
     """
-    days = [d for d in WEEKDAYS if d in days]
+    days = [d for d in "MTWRF" if d in days]
     if not days:
         raise ValueError("Pick at least one day.")
     try:

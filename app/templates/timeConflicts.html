@@ -14,7 +14,7 @@
         <div class="panel-heading"><strong>Check for schedule conflicts</strong></div>
         <div class="panel-body">
             <p>Enter a proposed meeting time to see which classes overlap with it.</p>
-            <form class="form-inline" method="GET" action="/timeConflicts/{{ currentTerm.termCode }}">
+            <form method="GET" action="/timeConflicts/{{ currentTerm.termCode }}">
                 <div class="form-group">
                     {% for day in "MTWRF" %}
                     <label class="checkbox-inline">
@@ -23,20 +23,22 @@
                     </label>
                     {% endfor %}
                 </div>
-                <div class="form-group">
-                    <label for="proposedStart">From</label>
-                    <input type="time" class="form-control" id="proposedStart" name="start"
-                           value="{{ proposed.start }}" required>
+                <div class="form-inline">
+                    <div class="form-group">
+                        <label for="proposedStart">From</label>
+                        <input type="time" class="form-control input-sm" id="proposedStart" name="start"
+                               value="{{ proposed.start }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="proposedEnd">to</label>
+                        <input type="time" class="form-control input-sm" id="proposedEnd" name="end"
+                               value="{{ proposed.end }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-sm" name="check" value="1">Check conflicts</button>
+                    {% if checkResults is not none or checkError %}
+                    <a class="btn btn-default btn-sm" href="/timeConflicts/{{ currentTerm.termCode }}">Clear</a>
+                    {% endif %}
                 </div>
-                <div class="form-group">
-                    <label for="proposedEnd">to</label>
-                    <input type="time" class="form-control" id="proposedEnd" name="end"
-                           value="{{ proposed.end }}" required>
-                </div>
-                <button type="submit" class="btn btn-primary" name="check" value="1">Check conflicts</button>
-                {% if checkResults is not none or checkError %}
-                <a class="btn btn-default" href="/timeConflicts/{{ currentTerm.termCode }}">Clear</a>
-                {% endif %}
             </form>
 
             {% if checkError %}
