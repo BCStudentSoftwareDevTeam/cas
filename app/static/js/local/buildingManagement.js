@@ -411,11 +411,6 @@ function showRoomSchedule() {
 
     results.empty();
 
-    if (!roomID) {
-        results.text("Please select a room.");
-        return;
-    }
-
     if (!termCode) {
         results.text("Please select a term.");
         return;
