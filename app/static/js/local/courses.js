@@ -145,6 +145,6 @@ $(document).ready(function(){
 $(document).ready(function(){
     $('table').DataTable(
        {paging: false,
-        "aaSorting":[]
+        "order":[[0,'asc']],
        });
 });
