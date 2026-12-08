@@ -156,24 +156,15 @@ def create_crosslisted_courses(values, course, tid, prereqs, instructors, facult
     Creates a crosslisted child relationship for a course
 
     Returns the number of selected cross-listings that were rejected
-    (same program as the parent, or already in the term), mirroring
+    (already in the term), mirroring
     databaseInterface.editCrosslistedCourse.
     '''
     crosslistedCourses = values["crossListedCourses"] or []
     skipped = 0
 
-    # a course cannot be crosslisted with a course in its own program:
-    # reject such selections up front so they are never added as children
-    allowedCourses = []
-    for course_id in crosslistedCourses:
-        bannerCourse = BannerCourses.get(BannerCourses.reFID == int(course_id))
-        if bannerCourse.subject_id == course.bannerRef.subject_id:
-            flash("%s cannot be cross-listed with a course in the same program" %
-                  (bannerCourse), "error")
-            skipped += 1
-        else:
-            allowedCourses.append(course_id)
-    crosslistedCourses = allowedCourses
+	# Same-program cross-listing stays allowed: the seed data has real
+	# cases (ENG 240 with ENG 340, ENG 225 with ENG 325, Fall 2020),
+	# so only the duplicate check below applies.
 
     if crosslistedCourses:
         parentSaved = False
