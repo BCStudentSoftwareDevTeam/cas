@@ -273,7 +273,12 @@
 
                 <label for="scheduleTerm">Select Term:</label>
 
-                <select id="scheduleTerm" class="form-control">
+                <label for="scheduleTerm">
+                    Select Term <span class="text-danger">*</span>
+                </label>
+
+                <select id="scheduleTerm" class="form-control" required>
+                    
                     <option value="">Select a term</option>
 
                     {% for term in allTerms %}

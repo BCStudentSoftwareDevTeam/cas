@@ -405,16 +405,15 @@ $(document).ready(function () {
 })
 
 function showRoomSchedule() {
+    if (!document.getElementById("scheduleTerm").reportValidity()) {
+        return;
+    }
+    
     var roomID = getRoomId();
     var termCode = $("#scheduleTerm").val();
     var results = $("#scheduleResults");
 
     results.empty();
-
-    if (!termCode) {
-        results.text("Please select a term.");
-        return;
-    }
 
     var url = "/getRoomSchedule/" + roomID + "/" + termCode;
 
@@ -472,10 +471,12 @@ function showRoomSchedule() {
             results.append(table);
         },
 
-        error: function() {
-            results.text(
-                "Unable to load the room schedule. Please try again."
-            );
-        }
+        error: function(response) {
+            results.empty();
+
+            if (response.status === 400 || response.status === 500) {
+                results.html(response.responseText);
+            }
+        }   
     });
 }
