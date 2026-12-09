@@ -390,6 +390,11 @@ var modal_counter = 0;
 $(document).ready(function () {
   Dropzone.options.myId = false;
 
+  $("#scheduleModal").on("show.bs.modal", function () {
+    $("#scheduleTerm").val("");
+    $("#scheduleResults").empty();
+  });
+
   $('.modal').on('shown.bs.modal', function () {
       modal_counter++;
   });
@@ -403,3 +408,80 @@ $(document).ready(function () {
       }
   });
 })
+
+function showRoomSchedule() {
+    if (!document.getElementById("scheduleTerm").reportValidity()) {
+        return;
+    }
+    
+    var roomID = getRoomId();
+    var termCode = $("#scheduleTerm").val();
+    var results = $("#scheduleResults");
+
+    results.empty();
+
+    var url = "/getRoomSchedule/" + roomID + "/" + termCode;
+
+    results.text("Loading schedule...");
+
+    $.ajax({
+        url: url,
+        type: "GET",
+        dataType: "json",
+
+        success: function(response) {
+            results.empty();
+
+            if (response.length === 0) {
+                results.text(
+                    "No courses scheduled for this room and term."
+                );
+                return;
+            }
+
+            var table = $("<table>").addClass(
+                "table table-striped table-bordered"
+            );
+
+            var header = $("<thead>");
+            var headerRow = $("<tr>");
+
+            ["Course", "Section", "Days", "Start Time", "End Time"]
+                .forEach(function(title) {
+                    headerRow.append($("<th>").text(title));
+                });
+
+            header.append(headerRow);
+            table.append(header);
+
+            var body = $("<tbody>");
+
+            response.forEach(function(course) {
+                var row = $("<tr>");
+
+                row.append($("<td>").text(course.course || "N/A"));
+                row.append($("<td>").text(course.section || "N/A"));
+                row.append($("<td>").text(course.days || "N/A"));
+                if (course.unknownTime) {
+                    row.append($("<td>").attr("colspan", 2).text("See Notes"));
+                } else {
+                    row.append($("<td>").text(course.startTime || "N/A"));
+                    row.append($("<td>").text(course.endTime || "N/A"));
+                }
+
+                body.append(row);
+            });
+
+            table.append(body);
+            results.append(table);
+        },
+
+        error: function(response) {
+            results.empty();
+
+            if (response.status === 400 || response.status === 500) {
+                results.html(response.responseText);
+            }
+        }   
+    });
+}
