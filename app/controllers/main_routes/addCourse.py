@@ -143,11 +143,13 @@ def addCourses(tid, prefix, can_edit):      # can_edit comes from @can_modify
             # log.writer("INFO", current_page, message)
 
         # save crosslisted courses of the newly-created course in a database
+        skipped = 0
         if(course.crossListed):
-            create_crosslisted_courses(
+            skipped = create_crosslisted_courses(
                 values, course, tid, prereqs, instructors, values["faculty_credit"], courseResources)
 
-        flash("Course has successfully been added!")
+        if not skipped:
+            flash("Course has successfully been added!")
     return redirect(redirect_url())
 
 
@@ -155,21 +157,48 @@ def create_crosslisted_courses(values, course, tid, prereqs, instructors, facult
     '''
     Creates a crosslisted child relationship for a course
 
+    Returns the number of selected cross-listings that were rejected
+    (already in the term), mirroring
+    databaseInterface.editCrosslistedCourse.
     '''
-    crosslistedCourses = values["crossListedCourses"]
-    if crosslistedCourses:
+    crosslistedCourses = values["crossListedCourses"] or []
+    skipped = 0
 
-        # save parent crosslisted to itself
-        crosslisted = CrossListed(
-            courseId=course.cId,
-            crosslistedCourse=course.cId,
-            prefix=course.prefix,
-            verified=True,
-            term=int(tid))
-        crosslisted.save()
+	# Same-program cross-listing stays allowed: the seed data has real
+	# cases (ENG 240 with ENG 340, ENG 225 with ENG 325, Fall 2020),
+	# so only the duplicate check below applies.
+
+    if crosslistedCourses:
+        parentSaved = False
         for course_id in crosslistedCourses:
-            course_prefix = BannerCourses.get(
-                BannerCourses.reFID == int(course_id)).subject_id
+            bannerCourse = BannerCourses.get(
+                BannerCourses.reFID == int(course_id))
+            course_prefix = bannerCourse.subject_id
+
+            # skip if this course is already in the term with no section
+            # or with the same section as the parent (see editCrosslistedCourse)
+            duplicate_exists = Course.select().where(
+                Course.bannerRef == bannerCourse.reFID).where(
+                Course.term == int(tid)).where(
+                Course.section.is_null() | (Course.section == course.section)).exists()
+            if duplicate_exists:
+                flash("%s already exists in this term and was not added as a cross-listing" %
+                      (bannerCourse), "error")
+                skipped += 1
+                continue
+
+            # save parent crosslisted to itself, once, only when a child is
+            # actually created (as createChildCourse does on the edit path)
+            if not parentSaved:
+                crosslisted = CrossListed(
+                    courseId=course.cId,
+                    crosslistedCourse=course.cId,
+                    prefix=course.prefix,
+                    verified=True,
+                    term=int(tid))
+                crosslisted.save()
+                parentSaved = True
+
             cc_course = Course(bannerRef=course_id,
                                prefix=course_prefix,
                                term=int(tid),
@@ -197,6 +226,8 @@ def create_crosslisted_courses(values, course, tid, prereqs, instructors, facult
             )
 
             crosslisted.save()
+
+    return skipped
 
 
 @main_bp.route("/addOne/<tid>", methods=["POST"])

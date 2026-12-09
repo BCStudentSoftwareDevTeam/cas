@@ -221,7 +221,7 @@ def editCourse(data, prefix, professors, crosslistedCourses, courseResources):
         course.save()
         new_instruc =  professors[:]
         editInstructors(professors, data['cid'])
-        editCrosslistedCourse(course, crosslistedCourses, new_instruc)
+        return editCrosslistedCourse(course, crosslistedCourses, new_instruc)
 
 def editCrosslistedCourse(parent, newCourses, newInstructors):
 
@@ -229,7 +229,12 @@ def editCrosslistedCourse(parent, newCourses, newInstructors):
 
 
         '''
-        newCourses = map(int, newCourses)
+        newCourses = [int(c) for c in newCourses]
+
+        # Same-program cross-listing stays allowed: the seed data has
+        # real cases (ENG 240 with ENG 340, ENG 225 with ENG 325,
+        # Fall 2020), so only the duplicate check below applies.
+        skipped = 0
         #find courses where parent is equal to course.cId
         oldChildCourses = Course.select().where(Course.parentCourse == parent.cId)
 
@@ -241,7 +246,7 @@ def editCrosslistedCourse(parent, newCourses, newInstructors):
                 if oldCourse.bannerRef.reFID in newCourses:
                     updateChildCourse(oldCourse, parent, newInstructors)
                     #remove this course from current newCourses list after updating
-                    newCourses = filter(lambda a: a != oldCourse.bannerRef.reFID, newCourses)
+                    newCourses = [a for a in newCourses if a != oldCourse.bannerRef.reFID]
                 else:
                     #childCrosslistcourse has been removed, so delete it from database
                     rm =  RoomPreferences()
@@ -250,8 +255,24 @@ def editCrosslistedCourse(parent, newCourses, newInstructors):
             #add remaing courses as new crosslisted child course to parent course
             if newCourses:
                 for newCourse in newCourses:
+                    bannerCourse = BannerCourses.get(BannerCourses.reFID == int(newCourse))
+
+                    #skip if this course is already in the term with no section
+                    #or with the same section as the parent (see addCourse.py)
+                    duplicate_exists = Course.select().where(
+                        Course.bannerRef == bannerCourse.reFID).where(
+                        Course.term == parent.term).where(
+                                                Course.section.is_null() | (Course.section == parent.section)).exists()
+                    if duplicate_exists:
+                        flash("%s already exists in this term and was not added as a cross-listing" %
+                              (bannerCourse), "error")
+                        skipped += 1
+                        continue
+
                     #create a new childCrosslisted course for parent
                     createChildCourse(newCourse, parent, newInstructors)
+
+        return skipped
 
 
 def getCourseTimelineSchedules(day,tid):
