@@ -390,6 +390,11 @@ var modal_counter = 0;
 $(document).ready(function () {
   Dropzone.options.myId = false;
 
+  $("#scheduleModal").on("show.bs.modal", function () {
+    $("#scheduleTerm").val("");
+    $("#scheduleResults").empty();
+  });
+
   $('.modal').on('shown.bs.modal', function () {
       modal_counter++;
   });
