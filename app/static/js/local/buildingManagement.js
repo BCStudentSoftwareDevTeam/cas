@@ -18,7 +18,7 @@ function setRoomInfo(roomID, button){
 
     if (roomID != lastRoomID) {
       setRoomId(roomID);
-      movePanel();
+      movePanel(button);
       // console.log("changing RID from " + lastRoomID + " to " + roomID)
       lastRoomID = roomID;
       getRoomDetails();
@@ -30,13 +30,14 @@ function setRoomInfo(roomID, button){
 
 }
 
-function movePanel() {
-    //Takes rID to ensure correct room per row
+function movePanel(button) {
+    //Puts the panel in a DataTables child row under the clicked room so it moves with the room when sorted
     //Called in setRoomInfo
-    var targetDiv = document.getElementById("hiddenRow_"+getRoomId());// hidden row where content will be placed
-    var sourceDiv = document.getElementById("roomDetails");// content to be placed in targetDiv
-    $(targetDiv).html($(sourceDiv)); // moves modal content into current row
-    // $(sourceDiv).collapse('show');
+    var table = $('.buildingMgmt').DataTable();
+    var sourceDiv = $("#roomDetails");// content to be placed under the row
+    table.rows().every(function () { this.child.hide(); });// closes the panel under the last room
+    table.row($(button).closest('tr')).child(sourceDiv).show();
+    sourceDiv.parent().css('padding', '0px');// no gap under the row when the panel is collapsed
 }
 
 function updateHtml(response) {
@@ -384,6 +385,14 @@ function saveEdTechChanges(roomID){
          });
 }
 
+
+$(document).ready(function(){
+    // shortcut: columns sort as text (Frost 8 after Frost 218, Last Modified not by date), add data-order values if people need number or date order
+    $('.buildingMgmt').DataTable(
+       {paging: false,
+        order: []
+       });
+});
 
 /* keeps tracks of active modals, making sure that they remain responsive after closing an overlaying instance*/
 var modal_counter = 0;

@@ -14,7 +14,7 @@
 
             <th scope="col" aria-labelledby="Room Header" ><h4 align="center"><strong>Room</strong></h4></th>
             <th scope="col" aria-labelledby="Type Header"> <h4 align="center"><strong>Type </strong></h4></th>
-            <th scope="col" aria-labelledby="Edit Header"><h4 align="center"><strong>Edit</strong></h4></th>
+            <th scope="col" aria-labelledby="Edit Header" data-orderable="false"><h4 align="center"><strong>Edit</strong></h4></th>
             <th scope="col" aria-labelledby="Last Modified Header"><h4 align="center"><strong>Last Modified</strong></h4></th>
         </thead>
         <tbody>
@@ -41,10 +41,6 @@
                   {% endif %}
                 </td>
 
-            </tr>
-            <tr class="hidden_{{room.rID}}" style="height:0px";>
-                <td colspan="4" id="hiddenRow_{{room.rID}}" style="padding:0px;">
-                </td>
             </tr>
             {% endfor %}
         </tbody>
