@@ -390,7 +390,7 @@ $(document).ready(function(){
     // shortcut: columns sort as text (Frost 8 after Frost 218, Last Modified not by date), add data-order values if people need number or date order
     $('.buildingMgmt').DataTable(
        {paging: false,
-        "aaSorting":[]
+        order: []
        });
 });
 
