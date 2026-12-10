@@ -163,7 +163,7 @@ for i in schedule_days:
     cursor.execute(add_schedule_days, data_schedule_days)
 
 
-add_courses = ("INSERT INTO course (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, crossListed, rid_id, section, prereq) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+add_courses = ("INSERT INTO course (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, crossListed, rid_id, section, prereq) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
 
 courses = old.Course.select()
 for i in courses:
@@ -194,7 +194,7 @@ for i in courses:
     cursor.execute(add_courses, data_courses)
 
 
-add_special_topic_courses = ("INSERT INTO specialtopiccourse (stId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, submitBy, crossListed, rid_id, status, credits, description, prereqs, majorReqsMet, concentrationReqsMet, minorReqsMet, perspectivesMet, section) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+add_special_topic_courses = ("INSERT INTO specialtopiccourse (stId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, submitBy, crossListed, rid_id, status, credits, description, prereqs, majorReqsMet, concentrationReqsMet, minorReqsMet, perspectivesMet, section) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
 
 special_topic_courses = old.SpecialTopicCourse.select()
 for i in special_topic_courses:
@@ -316,7 +316,7 @@ for i in instructor_st_courses:
     cursor.execute(add_instructor_st_courses, data_instructor_st_courses)
 
 
-add_course_change = ("INSERT INTO coursechange (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, changeType, verified, crossListed, rid_id, tdcolors, section) VALUES (%s, %s, %s,%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+add_course_change = ("INSERT INTO coursechange (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, changeType, verified, crossListed, rid_id, tdcolors, section) VALUES (%s, %s, %s,%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
 
 course_changes = old.CourseChange.select()
 for i in course_changes:
