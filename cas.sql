@@ -1891,7 +1891,7 @@ CREATE TABLE `course` (
   `capacity` int(11) DEFAULT NULL,
   `specialTopicName` varchar(255) DEFAULT NULL,
   `notes` longtext,
-  `lastEditBy` varchar(255) DEFAULT NULL,
+  `lastEditedBy` varchar(255) DEFAULT NULL,
   `crossListed` tinyint(1) NOT NULL,
   `rid_id` int(11) DEFAULT NULL,
   `section` longtext,
@@ -1905,7 +1905,7 @@ CREATE TABLE `course` (
 -- Dumping data for table `course`
 --
 
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (533, 'ANR', 8, 201611, 'P', 20, NULL, '16 seats reserved for incoming freshmen.', NULL, 0, NULL, NULL, '', NULL, '1', 0),
 (534, 'ANR', 526, 201611, 'B', 16, NULL, 'Section A, in addition to Std B will have lab time at 9-11:30 on Thurs', NULL, 0, NULL, NULL, NULL, NULL, '1', 0),
 (535, 'ANR', 526, 201611, 'B', 16, NULL, 'Section B, in addition to Std B will meet for lab Thurs 12-12:30', NULL, 0, NULL, NULL, NULL, NULL, '1', 0),
@@ -2353,7 +2353,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (1120, 'GSTR', 182, 201612, 'C', NULL, NULL, 'Draper, if possible.', 'steeles', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1121, 'GSTR', 182, 201612, 'P', NULL, NULL, NULL, 'steeles', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1122, 'GSTR', 182, 201612, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (1123, 'GSTR', 209, 201612, 'J', NULL, NULL, NULL, 'steeles', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1125, 'GSTR', 209, 201612, 'O', NULL, NULL, NULL, 'steeles', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1126, 'GSTR', 209, 201612, 'P', NULL, NULL, NULL, 'steeles', 0, NULL, NULL, NULL, NULL, '1', 0),
@@ -2801,7 +2801,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (1691, 'HHP', 796, 201612, 'B', 20, NULL, NULL, 'srsicm', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1693, 'HHP', 246, 201612, 'A', 25, NULL, NULL, 'srsicm', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1694, 'HHP', 797, 201612, 'I', 20, NULL, 'Fee = $20', 'srsicm', 0, NULL, NULL, NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (1695, 'HHP', 804, 201612, 'G', 20, NULL, 'Fee = $35  2 rooms needed:  Seabury Center POOL and Seabury Center Performance Lab required for one section only.', 'srsicm', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1697, 'HHP', 238, 201612, 'O', 20, NULL, NULL, 'srsicm', 0, NULL, NULL, NULL, NULL, '1', 0),
 (1699, 'HHP', 247, 201612, 'E', 16, NULL, NULL, 'srsicm', 0, NULL, NULL, NULL, NULL, '1', 0),
@@ -3207,7 +3207,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (2260, 'CHM', 108, 201712, 'ZZZ', 25, NULL, 'T 0800am - 1200pm\r\n\r\nScience 401/305', 'kovacevica', 0, NULL, NULL, NULL, NULL, '1', 0),
 (2261, 'COM', 109, 201712, 'F', 20, NULL, '10 for first year\r\nroom: Draper 116, 215--Instructor is Brian Powell', 'steeles', 0, NULL, NULL, NULL, NULL, '1', 0),
 (2262, 'COM', 657, 201712, NULL, NULL, NULL, 'MW 6-8pm\r\nDraper 214 & 15, plus 3 practice rooms in Draper', 'wootenb', 0, NULL, NULL, NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (2263, 'COM', 113, 201712, 'B', 20, NULL, 'NOT 206, projector doesn\'t work with my computer & TRC couldn\'t fix it', 'brownke', 0, NULL, NULL, NULL, NULL, '1', 0),
 (2265, 'CSC', 120, 201712, 'A', 24, NULL, NULL, 'nakazawam', 0, NULL, NULL, NULL, NULL, '1', 0),
 (2266, 'CSC', 120, 201712, 'B', 24, NULL, NULL, 'nakazawam', 0, NULL, NULL, NULL, NULL, '1', 0),
@@ -3626,7 +3626,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (2896, 'GSTR', 209, 201711, 'I1', NULL, NULL, NULL, 'steeles', 0, NULL, NULL, NULL, NULL, '1', 0),
 (2897, 'WGS', 472, 201712, 'Q', 18, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, '1', 0),
 (2898, 'WGS', 477, 201712, 'I1', 18, 'Blazing a Feminist Path: Exploring the Writings of Vandana Shiva', NULL, 'rivage-seulp', 0, NULL, NULL, NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (2899, 'WGS', 479, 201712, 'ZZZ', 12, 'Take Back the Kitchen', 'M 2:40-7\r\n404 Jackson Street', NULL, 0, NULL, NULL, NULL, NULL, '1', 0),
 (2902, 'CHM', 94, 201712, 'C', 25, NULL, NULL, 'kovacevica', 0, NULL, NULL, NULL, NULL, '1', 0),
 (2903, 'CHM', 649, 201712, 'E', 40, NULL, NULL, 'kovacevica', 0, NULL, NULL, NULL, NULL, '1', 0),
@@ -4048,7 +4048,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (3398, 'MAT', 875, 201811, 'I', 24, NULL, NULL, 'grattonl', 0, NULL, NULL, NULL, NULL, '1', 0),
 (3399, 'MAT', 315, 201811, 'E', 24, NULL, NULL, 'grattonl', 0, NULL, NULL, NULL, NULL, '1', 0),
 (3400, 'MAT', 884, 201811, 'P', 10, NULL, NULL, 'grattonl', 0, NULL, NULL, NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (3402, 'MAT', 300, 201811, 'B', 15, NULL, NULL, 'grattonl', 0, NULL, 'B', NULL, NULL, '1', 0),
 (3403, 'MUS', 345, 201811, 'ZZZ', 15, NULL, 'Times 10:00-10:50 am T/R  .25 credits', 'bullockka', 0, NULL, 'A', NULL, NULL, '1', 0),
 (3404, 'MUS', 345, 201811, 'ZZZ', 15, NULL, 'Times 11:00-11:50 am / T-R    credit = .25', 'bullockka', 0, NULL, 'B', NULL, NULL, '1', 0),
@@ -4481,7 +4481,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (4004, 'BUS', 72, 201812, 'J', 25, NULL, NULL, 'mccormacke', 0, NULL, NULL, NULL, NULL, '1', 0),
 (4005, 'ANR', 13, 201812, 'I', 16, NULL, '0.5cr class only meets on W', 'rameyj2', 0, 53, NULL, NULL, NULL, '1', 0),
 (4006, 'MAT', 305, 201812, 'E', 26, NULL, NULL, 'rameyj2', 0, 87, 'B', NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (4007, 'MAT', 1411, 201812, NULL, NULL, NULL, 'Times:  T   11:00 - 12:00 noon\r\nRoom:  Cargill 304', 'grattonl', 0, NULL, 'C', NULL, NULL, '1', 0),
 (4008, 'MAT', 1411, 201812, NULL, NULL, NULL, 'Times:  T  1:30 - 2:30\r\nRoom:  Cargill 304', 'grattonl', 0, NULL, 'D', NULL, NULL, '1', 0),
 (4016, 'CHI', 1425, 201812, 'A1', 12, NULL, NULL, 'rameyj2', 0, 66, NULL, NULL, NULL, '1', 0),
@@ -4904,7 +4904,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (4661, 'WGS', 1526, 201812, 'Q', NULL, 'Ecofeminism', 'This should actually be REL 386.', NULL, 1, NULL, NULL, NULL, NULL, '1', 0),
 (4663, 'BIO', 1528, 201812, 'E', 15, 'Ornithology', 'Will meet in MAC 170', NULL, 0, 79, NULL, NULL, NULL, '1', 0),
 (4666, 'CFS', 1531, 201812, 'P', 20, 'Death and Dying', NULL, NULL, 1, 10, NULL, NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (4667, 'BUS', 1532, 201812, 'A', 25, 'Deep Learning with Neural Networks using R', NULL, NULL, 1, NULL, NULL, NULL, NULL, '1', 0),
 (4669, 'CSC', 1534, 201812, 'A', 25, 'Deep Learning with Neural Networks using R', NULL, NULL, 1, NULL, 'A', NULL, NULL, '1', 0),
 (4673, 'GST', 1538, 201812, 'ZZZ', 8, 'Writing Studio', 'R only 5:15 - 6:25 p.m.', 'RAMEYJ2', 0, NULL, NULL, NULL, NULL, '1', 0),
@@ -5348,7 +5348,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (5180, 'THR', 462, 201911, 'H', 10, NULL, 'We need to limit the enrollment during registration to 10 to allow incoming students interested in the Theatre Major to be enrolled.  ', NULL, 0, 7, 'A', NULL, NULL, '1', 0),
 (5181, 'THR', 463, 201911, 'Q', 10, NULL, 'We need to limit enrollment so that we can add incoming students who are interested in the Theatre major/minor', NULL, 0, 62, 'A', NULL, NULL, '1', 0),
 (5182, 'THR', 1359, 201911, 'J', 15, NULL, NULL, NULL, 0, 38, 'A', NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (5183, 'THR', 1357, 201911, 'B', 10, NULL, 'Enrollment is limited so that incoming students who are interested in Theatre major/minor can be added.  This class will be taught by our new colleague', 'martinde', 0, 62, 'A', NULL, NULL, '1', 0),
 (5184, 'THR', 1362, 201911, 'J', 16, NULL, NULL, 'martinde', 0, 62, 'A', NULL, NULL, '1', 0),
 (5185, 'THR', 1366, 201911, 'I', 12, NULL, 'Enrollment is limited due to the type of experiential experience and one-on-one attention from the Professor.  ', NULL, 0, 62, 'A', NULL, NULL, '1', 0),
@@ -5764,7 +5764,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (5645, 'MUS', 1113, 201912, 'ZZZ', 30, NULL, 'Wednesday 7:00 pm to 8:00 pm', 'claverej', 0, 103, 'None', NULL, NULL, '1', 0),
 (5646, 'MUS', 1114, 201912, 'ZZZ', 25, NULL, 'Wednesday 8:00 pm to 10:00 pm', 'claverej', 0, 103, 'None', NULL, NULL, '1', 0),
 (5647, 'MUS', 359, 201912, 'ZZZ', 75, NULL, 'Monday, Tuesday, Thursday 5:00 pm to 6:10 pm', 'claverej', 0, 104, 'None', NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (5648, 'MUS', 360, 201912, 'ZZZ', 75, NULL, 'Gray Auditorium - MW 5:20 to 6:50 pm', 'claverej', 0, NULL, 'None', NULL, NULL, '1', 0),
 (5650, 'MUS', 362, 201912, 'ZZZ', 25, NULL, 'MWF from 1:30 pm to 2:30 pm', 'claverej', 0, 7, 'None', NULL, NULL, '1', 0),
 (5651, 'MUS', 363, 201912, 'Q', 25, NULL, 'T TH from 1:30 pm to 2:30 pm - ', 'claverej', 0, 7, 'None', NULL, NULL, '1', 0),
@@ -6217,7 +6217,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (6207, 'PHI', 1220, 202011, 'E', 20, NULL, NULL, 'pearsone', 0, NULL, 'A', NULL, NULL, '1', 0),
 (6208, 'PHI', 1223, 202011, 'P', 20, NULL, NULL, 'pearsone', 0, NULL, 'A', NULL, NULL, '1', 0),
 (6209, 'PHI', 1225, 202011, 'B', 15, NULL, NULL, 'pearsone', 0, NULL, 'A', NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (6210, 'PHI', 1473, 202011, 'C', 25, NULL, NULL, 'pearsone', 0, NULL, 'A', NULL, NULL, '1', 0),
 (6212, 'AST', 1622, 202011, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, '1', 0),
 (6213, 'PHI', 1224, 202011, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, 6212, '1', 0),
@@ -6617,7 +6617,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (6716, 'PSY', 1499, 202011, 'ZZZ', 25, NULL, 'Please schedule on TR from 6:00 - 7:50 pm', NULL, 1, NULL, 'None', NULL, 6714, '1', 0),
 (6717, 'CSC', 673, 202011, 'E', 20, NULL, 'Class restriction: 1 rising senior, 1 rising junior, 8 rising sophomores or returning freshmen, and the remainder for incoming students - cap of 20. This course will actually be taught by Brian Shack, a new instructor. ', 'addisonj', 0, 50, 'None', NULL, NULL, '1', 0),
 (6718, 'ANR', 1714, 202011, 'B', 25, NULL, 'Pre-Requisite: GSTR 210', 'addisonj', 1, 53, 'None', NULL, NULL, '1', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (6719, 'AFR', 1715, 202011, 'B', 25, NULL, 'Pre-Requisite: GSTR 210', NULL, 1, NULL, 'None', NULL, 6718, '1', 0),
 (6720, 'GST', 1716, 202011, NULL, NULL, NULL, 'Tuesdays: 1715 - 1825', 'addisonj', 0, 27, 'A', NULL, NULL, '1', 0),
 (6721, 'GST', 1716, 202011, NULL, NULL, NULL, 'Thursdays: 1715-1825', 'addisonj', 0, 27, 'B', NULL, NULL, '1', 0),
@@ -7032,7 +7032,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (7194, 'PSC', 394, 202112, 'B', 15, NULL, 'Frost 103 also ok.  Ultimate limit: 25', 'berheidem', 0, 17, 'None', NULL, NULL, '1.0', 0),
 (7195, 'PSC', 398, 202112, 'C', 15, NULL, 'Frost 103 also ok', 'berheidem', 0, 17, 'None', NULL, NULL, '1.0', 0),
 (7196, 'GSTR', 226, 202111, 'E', NULL, NULL, NULL, 'Colesa', 0, NULL, 'D', NULL, NULL, '1.0', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (7197, 'GSTR', 209, 202111, NULL, NULL, NULL, NULL, 'steeles', 0, 7, 'G', NULL, NULL, '1.0', 0),
 (7198, 'GSTR', 182, 202112, NULL, NULL, NULL, NULL, NULL, 0, NULL, 'B', NULL, NULL, '1.0', 0),
 (7199, 'CHM', 94, 202111, 'D', 5, NULL, 'This class is primarily for first-year students and the FINAL cap is 25.', 'garrettm', 0, 96, 'A', NULL, NULL, '1.0', 0),
@@ -7449,7 +7449,7 @@ INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_i
 (7654, 'HLT', 1492, 202111, 'A', 25, NULL, 'Seabury Center-LCL', NULL, 0, NULL, NULL, NULL, NULL, '1.0', 0),
 (7655, 'HLT', 1494, 202111, 'Q', 20, NULL, 'Seabury Center-SCL', 'magnerl', 0, NULL, 'None', NULL, NULL, '1.0', 0),
 (7656, 'WELL', 1417, 202111, 'ZZZ', 25, NULL, 'MW 9:20 am - 10:10 am - Seabury Center-TR #2', 'magnerl', 0, NULL, 'B', NULL, NULL, '0.5', 0);
-INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `course` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `crossListed`, `rid_id`, `section`, `prereq`, `parentCourse_id`, `faculty_credit`, `offCampusFlag`) VALUES
 (7657, 'WELL', 1417, 202111, 'ZZZ', 25, NULL, 'MW 10:40 am - 11:30 am - Seabury Center-TR #2', 'magnerl', 0, NULL, 'C', NULL, NULL, '0.5', 0),
 (7658, 'WELL', 1417, 202111, 'ZZZ', 25, NULL, 'MW 10:40 am - 11:30 am - Seabury Center-TR #1', 'magnerl', 0, NULL, 'D', NULL, NULL, '0.5', 0),
 (7659, 'WELL', 1417, 202111, 'ZZZ', 25, NULL, 'MW 1:20 pm - 2:10 pm - Seabury Center-TR #1', 'magnerl', 0, NULL, 'E', NULL, NULL, '0.5', 0),
@@ -7725,7 +7725,7 @@ CREATE TABLE `coursechange` (
   `capacity` int(11) DEFAULT NULL,
   `specialTopicName` varchar(255) DEFAULT NULL,
   `notes` longtext,
-  `lastEditBy` varchar(255) DEFAULT NULL,
+  `lastEditedBy` varchar(255) DEFAULT NULL,
   `changeType` varchar(255) DEFAULT NULL,
   `verified` tinyint(1) NOT NULL,
   `crossListed` tinyint(1) NOT NULL,
@@ -7738,7 +7738,7 @@ CREATE TABLE `coursechange` (
 -- Dumping data for table `coursechange`
 --
 
-INSERT INTO `coursechange` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `changeType`, `verified`, `crossListed`, `rid_id`, `tdcolors`, `section`) VALUES
+INSERT INTO `coursechange` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `changeType`, `verified`, `crossListed`, `rid_id`, `tdcolors`, `section`) VALUES
 (3781, 'CHM', 105, 201812, NULL, 25, NULL, NULL, 'rameyj2', 'delete', 1, 0, NULL, 'danger,danger,danger,danger,danger,danger,danger,danger,danger,danger', NULL),
 (3794, 'EDS', 134, 201812, 'P', 20, NULL, NULL, 'rameyj2', 'update', 1, 0, 2, 'none,none,warning,none,none,none,warning,none,none,warning', 'B'),
 (3808, 'GSTR', 180, 201812, 'D', 8, NULL, 'Or D 115/116', 'rameyj2', 'update', 1, 0, 32, 'none,none,warning,none,none,none,warning,none,none,warning', 'A'),
@@ -8018,7 +8018,7 @@ INSERT INTO `coursechange` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `sche
 (6657, 'AFR', 1721, 202011, 'Q', 15, 'Black Queer Theory', NULL, 'addisonj', 'create', 0, 1, 1, 'success,success,success,success,success,success,success,success,success,success', NULL),
 (6658, 'AFR', 1722, 202011, 'K', 15, 'Advanced Seminar in African & African American Studies: Emergent and Foundational Black Thought', NULL, 'addisonj', 'create', 0, 0, 1, 'success,success,success,success,success,success,success,success,success,success', NULL),
 (6659, 'COM', 1723, 202011, 'K', 20, 'Business Communication', 'media equipment', 'addisonj', 'create', 0, 0, NULL, 'success,success,success,success,success,success,success,success,success,success', NULL);
-INSERT INTO `coursechange` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `changeType`, `verified`, `crossListed`, `rid_id`, `tdcolors`, `section`) VALUES
+INSERT INTO `coursechange` (`cId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `changeType`, `verified`, `crossListed`, `rid_id`, `tdcolors`, `section`) VALUES
 (6660, 'AFR', 1724, 202011, 'E', 20, 'Black and Indigenous Appalachia', NULL, 'addisonj', 'create', 0, 1, 1, 'success,success,success,success,success,success,success,success,success,success', NULL),
 (6672, 'CSC', 1740, 202011, NULL, 16, 'Science Fiction, Technology, and Society', 'Cross-listed as ENG 286', 'addisonj', 'create', 0, 1, 1, 'success,success,success,success,success,success,success,success,success,success', NULL),
 (6727, 'PSJ', 1763, 202011, 'Q', 15, 'A Latinx/PSJ course to be developed by Gwen', 'Title: Latinx Migrations to the U.S.', 'addisonj', 'create', 0, 0, 1, 'success,success,success,success,success,success,success,success,success,success', NULL),
@@ -15830,7 +15830,7 @@ CREATE TABLE `specialtopiccourse` (
   `capacity` int(11) DEFAULT NULL,
   `specialTopicName` varchar(255) DEFAULT NULL,
   `notes` longtext,
-  `lastEditBy` varchar(255) DEFAULT NULL,
+  `lastEditedBy` varchar(255) DEFAULT NULL,
   `submitBy` varchar(255) DEFAULT NULL,
   `crossListed` tinyint(1) NOT NULL,
   `rid_id` int(11) DEFAULT NULL,
@@ -15851,7 +15851,7 @@ CREATE TABLE `specialtopiccourse` (
 -- Dumping data for table `specialtopiccourse`
 --
 
-INSERT INTO `specialtopiccourse` (`stId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `submitBy`, `crossListed`, `rid_id`, `status`, `credits`, `description`, `prereqs`, `majorReqsMet`, `concentrationReqsMet`, `minorReqsMet`, `perspectivesMet`, `section`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `specialtopiccourse` (`stId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `submitBy`, `crossListed`, `rid_id`, `status`, `credits`, `description`, `prereqs`, `majorReqsMet`, `concentrationReqsMet`, `minorReqsMet`, `perspectivesMet`, `section`, `faculty_credit`, `offCampusFlag`) VALUES
 (1, 'REL', 1293, 201811, 'Q', 8, 'Ritual Spaces', 'AB 204 (Archaeology lab)', 'rameyj2', NULL, 0, NULL, 2, '1.000', '', 'Can go up to 16 for enrollment of NEW students', '', '', '', '', NULL, '1', 0),
 (2, 'GER', 175, 201812, 'E', 18, 'Fairy Tales', NULL, 'steeles', NULL, 0, NULL, 2, '1.000', '', '', '', '', '', '', NULL, '1', 0),
 (3, 'PSY', 506, 201811, 'Q', 8, 'Nature and Neuroscience', NULL, 'rameyj2', NULL, 0, NULL, 2, '1.000', '', '', '', '', '', '', NULL, '1', 0),
@@ -15951,7 +15951,7 @@ INSERT INTO `specialtopiccourse` (`stId`, `prefix_id`, `bannerRef_id`, `term_id`
 (115, 'ECO', 694, 201912, 'B', 25, 'Optimization', 'This course will be cross listed with MAT', 'steeles', NULL, 0, 1, 2, '', '', '', '', '', '', '', 'None', '1', 0),
 (116, 'HIS', 278, 201912, 'I1', 15, 'Historical Archaeology', NULL, 'steeles', NULL, 1, 77, 2, '', '', '', '', '', '', '', 'None', '1', 0),
 (118, 'AFR', 521, 201912, 'J', 14, 'Readings in Moorish History ', 'Frost 8 or 102 preferred ', 'rameyj2', NULL, 1, NULL, 2, '', 'For nearly 8 centuries African Muslims known as “Moors,” resided within the borders of Christian Europe. Between 711-1492, the Moors intermarried with, governed, culturally influenced, and were eventually persecuted by their Catholic neighbors and kinfolk. Their primary historical association with Europe, when applied at all, is largely confined to the Iberian peninsula- today being the countries of Spain and Portugal.  Yet, the legacy of the Moorish presence goes well beyond that of Iberia, extending into other European countries such as Britain, France, and Italy.  This course is intended to introduce students to the broad historical impact which the Moors had upon Western culture and European history. It will not only address the key areas of Moorish historical contributions, but also the highly revealing lessons of historiography. The fact that the Moors are customarily presented as “Arabs” in most Western historical treatments, rather than as the predominantly African (largely “Amazigh”) people which they were, is one of the areas which our course will assess. Fortunately there has been an increase in the past decade or so, concerning the awareness of the favorable Moorish impact upon the rise of the sciences in the West, the university system, and Europe’s cultural ascension in general. Documentaries like those narrated by Dr. Bettany Hughes “When The Moors Ruled Europe” (2005) have brought greater light upon this period in European history, a period which is arguably as important in advancing European civilization as was that of the Greeks. This class will further the cause of this renewed consciousness by looking into the various aspects of the Moorish/African/Afro-Asiatic legacy.', 'HIS 101; HIS/AFR 260; or Permission of the Instructor', '', '', '', 'International (Non-Western) ', 'B', '1', 0);
-INSERT INTO `specialtopiccourse` (`stId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditBy`, `submitBy`, `crossListed`, `rid_id`, `status`, `credits`, `description`, `prereqs`, `majorReqsMet`, `concentrationReqsMet`, `minorReqsMet`, `perspectivesMet`, `section`, `faculty_credit`, `offCampusFlag`) VALUES
+INSERT INTO `specialtopiccourse` (`stId`, `prefix_id`, `bannerRef_id`, `term_id`, `schedule_id`, `capacity`, `specialTopicName`, `notes`, `lastEditedBy`, `submitBy`, `crossListed`, `rid_id`, `status`, `credits`, `description`, `prereqs`, `majorReqsMet`, `concentrationReqsMet`, `minorReqsMet`, `perspectivesMet`, `section`, `faculty_credit`, `offCampusFlag`) VALUES
 (119, 'COM', 661, 201912, 'J', 12, 'Digital Editing', NULL, 'rameyj2', NULL, 0, NULL, 2, '1.000', 'The purpose of Digital Editing is to introduce students to the theory of motion picture editing and to provide beginner-level technical training for putting that theory into practice. In addition to working with motion pictures, some time will be spent discussing and exploring digital audio editing.', 'none', 'Communication: Fulfills requirements for one of two elective course credits.', '', 'Communication: Fulfills requirement for one of three elective course credits.\r\nBroadcast Journalism: Fulfills requirement for one of three elective course credits.\r\nFilm Production: Fulfills requirement for one of two elective course credits.\r\n', '', 'None', '1', 0),
 (120, 'COM', 114, 201912, 'K', 20, 'Race, Gender, and Media', 'media access', 'rameyj2', NULL, 1, 31, 2, '1.000', 'This class explores the historical and current roles of race and gender in a range of U.S. media industries (entertainment, journalism, marketing/advertising, and public relations) with an emphasis on critical analysis, advocacy, and activism.  Readings and course work guide students toward becoming engaged media consumers and producers.', 'GSTR 210', 'Group 1', '', 'COM course elective', '', 'None', '1', 0),
 (121, 'AFR', 524, 201912, 'B', 20, 'Black Power Beyond Borders', 'Frost classroom preferred', 'rameyj2', NULL, 1, NULL, 2, '', 'Where, when, and what was the civil rights movement? What were its goals and who deserves credit for its successes and failures? This course will expand the traditional narrative of the American civil rights movement geographically, temporally, and in terms of the actors involved. We will debate the current understanding of the civil rights movement as (1) both efforts in the United States and social and political struggles who inspired and were inspired by the Black Freedom Struggle in other parts of the world, (2) the relationship between events in the 1950s and 1960s with events both earlier and later, (3) how grassroots struggle of countless individuals related to the perceptions of leaders within representative movements. We will probe how to best understand the movement of ideas and actions across time, social movements, and national borders. Topics will include the transnational dimensions of anti-slavery movements, white supremacy, and Pan-Africanism; Marcus Garvey’s UNIA; the influence of Gandhian nonviolent civil disobedience on the Black freedom struggle; African American responses to the Italian invasion of Ethiopia; the racial dimensions of the First and Second World Wars; African American engagement with decolonization in Africa and revolutionary change in China, Cuba, Vietnam and elsewhere; and the global legacy of Black Power', '', 'Social Science Area Distribution Course', '', 'Distribution Course', 'AAAW Perspective', 'A', '1', 0),

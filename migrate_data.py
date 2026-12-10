@@ -163,7 +163,7 @@ for i in schedule_days:
     cursor.execute(add_schedule_days, data_schedule_days)
 
 
-add_courses = ("INSERT INTO course (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, crossListed, rid_id, section, prereq) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+add_courses = ("INSERT INTO course (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, crossListed, rid_id, section, prereq) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
 
 courses = old.Course.select()
 for i in courses:
@@ -181,7 +181,7 @@ for i in courses:
         capacity = None
     specialTopicName = str(i.specialTopicName)
     notes = str(i.notes).encode('utf-8').strip()
-    lastEditBy = str(i.lastEditBy)
+    lastEditedBy = str(i.lastEditBy)
     crossListed = bool(i.crossListed)
     if i.rid:
         rid_id = int(i.rid.rID)
@@ -189,12 +189,12 @@ for i in courses:
         rid_id = None
     section = str(i.section)
     prereq = str(i.prereq)
-    data_courses = (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, crossListed, rid_id, section, prereq)
+    data_courses = (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, crossListed, rid_id, section, prereq)
 
     cursor.execute(add_courses, data_courses)
 
 
-add_special_topic_courses = ("INSERT INTO specialtopiccourse (stId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, submitBy, crossListed, rid_id, status, credits, description, prereqs, majorReqsMet, concentrationReqsMet, minorReqsMet, perspectivesMet, section) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+add_special_topic_courses = ("INSERT INTO specialtopiccourse (stId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, submitBy, crossListed, rid_id, status, credits, description, prereqs, majorReqsMet, concentrationReqsMet, minorReqsMet, perspectivesMet, section) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
 
 special_topic_courses = old.SpecialTopicCourse.select()
 for i in special_topic_courses:
@@ -212,7 +212,7 @@ for i in special_topic_courses:
         capacity = None
     specialTopicName = str(i.specialTopicName)
     notes = str(i.notes)
-    lastEditBy = str(i.lastEditBy)
+    lastEditedBy = str(i.lastEditBy)
     submitBy = str(i.submitBy)
     crossListed = bool(i.crossListed)
     if i.rid:
@@ -229,7 +229,7 @@ for i in special_topic_courses:
     perspectivesMet = str(i.perspectivesMet)
     section = str(i.section)
 
-    data_special_courses = (stId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, submitBy, crossListed, rid_id, status, credits, description, prereqs, majorReqsMet, concentrationReqsMet, minorReqsMet, perspectivesMet, section)
+    data_special_courses = (stId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, submitBy, crossListed, rid_id, status, credits, description, prereqs, majorReqsMet, concentrationReqsMet, minorReqsMet, perspectivesMet, section)
 
     cursor.execute(add_special_topic_courses, data_special_courses)
 
@@ -316,7 +316,7 @@ for i in instructor_st_courses:
     cursor.execute(add_instructor_st_courses, data_instructor_st_courses)
 
 
-add_course_change = ("INSERT INTO coursechange (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, changeType, verified, crossListed, rid_id, tdcolors, section) VALUES (%s, %s, %s,%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+add_course_change = ("INSERT INTO coursechange (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, changeType, verified, crossListed, rid_id, tdcolors, section) VALUES (%s, %s, %s,%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
 
 course_changes = old.CourseChange.select()
 for i in course_changes:
@@ -336,7 +336,7 @@ for i in course_changes:
         capacity = None
     specialTopicName = str(i.specialTopicName)
     notes = str(i.notes)
-    lastEditBy = str(i.lastEditBy)
+    lastEditedBy = str(i.lastEditBy)
     changeType = str(i.changeType)
     verified = bool(i.verified)
     crossListed = bool(i.crossListed)
@@ -346,7 +346,7 @@ for i in course_changes:
         rid_id = None
     tdcolors = str(i.tdcolors)
     section = str(i.section)
-    data_course_change = (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditBy, changeType, verified, crossListed, rid_id, tdcolors, section)
+    data_course_change = (cId, prefix_id, bannerRef_id, term_id, schedule_id, capacity, specialTopicName, notes, lastEditedBy, changeType, verified, crossListed, rid_id, tdcolors, section)
 
     cursor.execute(add_course_change, data_course_change)
 

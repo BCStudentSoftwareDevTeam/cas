@@ -232,3 +232,13 @@ for rm in rms:
         updateRoom = Rooms.get(Rooms.rID == rm["rID"])
         updateRoom.roomImageURL = rm["roomImageURL"]
         updateRoom.save()
+
+try:
+    migrate(
+        migrator.rename_column('course', 'lastEditBy', 'lastEditedBy'),
+        migrator.rename_column('specialtopiccourse', 'lastEditBy', 'lastEditedBy'),
+        migrator.rename_column('coursechange', 'lastEditBy', 'lastEditedBy'),
+    )
+    print("Column renamed")
+except Exception as e:
+    print(e)

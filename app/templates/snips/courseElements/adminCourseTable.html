@@ -149,8 +149,8 @@
             </td>
             <!--LAST EDITED BY-->
             <td>
-              {% if course.lastEditBy %}
-                {{course.lastEditBy}}
+              {% if course.lastEditedBy %}
+                {{course.lastEditedBy}}
               {% endif %}
             </td>
       {% if key > 2 and isAdmin %} {# if user is admin and its summer course, they can edit (key > 2 means it's summer) #}
@@ -311,8 +311,8 @@
           </td>
           <!--LAST EDITED BY-->
           <td>
-            {% if course.lastEditBy %}
-              {{course.lastEditBy}}
+            {% if course.lastEditedBy %}
+              {{course.lastEditedBy}}
             {% endif %}
           </td>
           {% if isAdmin or curTermName.term_state_id == 1 and can_edit == True %}
