@@ -73,28 +73,3 @@
 #imageUploaderDiv {
   clear:both;
 }
-
-/* black sort arrows, a bit bigger than the light gray DataTables ones so they stand out,
-   drawn right after the header word instead of at the far edge of the column */
-table.buildingMgmt thead .sorting,
-table.buildingMgmt thead .sorting_asc,
-table.buildingMgmt thead .sorting_desc {
-  background-image: none;
-}
-table.buildingMgmt thead .sorting strong,
-table.buildingMgmt thead .sorting_asc strong,
-table.buildingMgmt thead .sorting_desc strong {
-  padding-right: 16px;
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: 10px 16px;
-}
-table.buildingMgmt thead .sorting strong {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M5 0l5 6H0zM0 10h10l-5 6z'/%3E%3C/svg%3E");
-}
-table.buildingMgmt thead .sorting_asc strong {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M5 0l5 6H0z'/%3E%3C/svg%3E");
-}
-table.buildingMgmt thead .sorting_desc strong {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M0 10h10l-5 6z'/%3E%3C/svg%3E");
-}
