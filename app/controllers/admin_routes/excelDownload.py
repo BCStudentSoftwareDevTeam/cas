@@ -39,11 +39,13 @@ def makeMainExcel(tid):
 @admin_bp.route('/excel/<excel_type>/<tid>', methods=["GET"])
 @must_be_admin
 def makeSecondaryExcel(excel_type,tid):
-  page = "/" + request.url.split("/")[-1]
-  term = Term.get(Term.termCode == tid)
-  excel = ExcelMaker()
   if excel_type == "crossListed":
-    completePath = excel.make_cross_listed_file(term)
+    make_file = ExcelMaker().make_cross_listed_file
   elif excel_type == "specialTopics":
-    completePath = excel.make_special_topics_file(term)
+    make_file = ExcelMaker().make_special_topics_file
+  else:
+    abort(404)
+
+  term = Term.get(Term.termCode == tid)
+  completePath = make_file(term)
   return send_file(completePath,as_attachment=True)
